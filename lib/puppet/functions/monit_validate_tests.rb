@@ -13,19 +13,19 @@ Puppet::Functions.create_function('monit_validate_tests') do
   # # RESOURCE TESTING: IF resource operator value THEN action
   # # SPACE TESTING: IF SPACE operator value unit THEN action
   # # INODE TESTING: IF INODE operator value [unit] THEN action
-  RESOURCE_TESTS = [
+  RESOURCE_TESTS ||= [
     'CPU', 'CPU(USER)', 'CPU(SYSTEM)', 'CPU(WAIT)', 'TOTAL CPU', 'CHILDREN',
     'LOADAVG(1MIN)', 'LOADAVG(5MIN)', 'LOADAVG(15MIN)',
     'TOTAL MEMORY', 'MEMORY', 'SWAP'
   ].freeze
   # Valid operators for resource testing.
-  RESOURCE_TESTS_OPERATORS = [
+  RESOURCE_TESTS_OPERATORS ||= [
     '<', '>', '!=', '==',
     'GT', 'LT', 'EQ', 'NE',
     'GREATER', 'LESS', 'EQUAL', 'NOTEQUAL'
   ].freeze
 
-  PROTOCOL_TESTS = {
+  PROTOCOL_TESTS ||= {
     # TODO: GENERIC, SIP, RADIUS, WEBSOCKET
     # CHANGES: Param 'HOSTHEADER' changed to 'HTTP HEADERS' in monit 5.9, see https://mmonit.com/monit/changes/
     'GENERIC'       => ['SEND', 'EXPECT'],
@@ -34,7 +34,7 @@ Puppet::Functions.create_function('monit_validate_tests') do
     'APACHE-STATUS' => ['LOGLIMIT', 'CLOSELIMIT', 'DNSLIMIT', 'KEEPALIVELIMIT', 'REPLYLIMIT', 'REQUESTLIMIT', 'STARTLIMIT', 'WAITLIMIT', 'GRACEFULLIMIT', 'CLEANUPLIMIT'],
   }.freeze
 
-  TEST_TYPES = {
+  TEST_TYPES ||= {
     'DIRECTORY'   => [],
     'FIFO'        => [],
     'FILE'        => ['PERMISSION', 'CHECKSUM', 'UID', 'GID', 'EXIST'],
@@ -47,7 +47,7 @@ Puppet::Functions.create_function('monit_validate_tests') do
     'PROGRAM'     => ['STATUS'],
     'SYSTEM'      => RESOURCE_TESTS + ['UPTIME'],
   }.freeze
-  TEST_ACTIONS = ['ALERT', 'EXEC', 'IGNORE', 'RESTART', 'START', 'STOP', 'UNMONITOR'].freeze
+  TEST_ACTIONS ||= ['ALERT', 'EXEC', 'IGNORE', 'RESTART', 'START', 'STOP', 'UNMONITOR'].freeze
 
   def validate(check_type, tests)
     check_type = check_type.upcase
